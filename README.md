@@ -1,17 +1,13 @@
-# todo_list
+# ☕ Tuck-it
 
-A new Flutter project.
+### A cozy place to set things down—and remember them later.
 
-## Getting Started
+Tuck-it is a lightweight Android to-do list app in the making, designed to help keep your mind a little less crowded.
 
-This project is a starting point for a Flutter application.
+Use it to tuck away:
 
-A few resources to get you started if this is your first Flutter project:
+- 📝 Personal notes
+- ✅ Everyday to-dos
+- 📚 Project plans
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+*Simple lists. A softer place to land.*

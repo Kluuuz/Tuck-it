@@ -31,7 +31,7 @@ class MyApp extends StatelessWidget {
           height: 50,
           child: FloatingActionButton.extended(
           onPressed: () {
-            // Add your onPressed code here!
+            print('Add Task button pressed');
           },
           shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(40),
