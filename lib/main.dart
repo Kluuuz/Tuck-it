@@ -19,10 +19,20 @@ Widget greetingForCurrentTime() {
 
   return Row(
     mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.center,
     children: [
-      Icon(icon),
-      const SizedBox(width: 8),
-      Text(greeting),
+
+    Transform.translate(
+    offset: const Offset(0, -2), // negative y moves it up
+    child: Icon(icon, size: 20),
+    ),
+    
+      const SizedBox(width: 4),
+      Text(greeting, 
+      style: const TextStyle(
+      fontFamily: 'Yrsa',
+      fontSize: 30,
+      fontWeight: FontWeight.w600,)),
     ],
   );
 }
@@ -45,6 +55,7 @@ class MyApp extends StatelessWidget {
 
         appBar: AppBar(
           backgroundColor: const Color(0xFFFFE7BD),
+          titleSpacing: 0,
           title: greetingForCurrentTime(),
           leading: const Icon(Icons.menu),
         ),
