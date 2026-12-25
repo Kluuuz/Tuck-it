@@ -1,5 +1,31 @@
 import 'package:flutter/material.dart';
 
+// Para sa App bar greeting function
+Widget greetingForCurrentTime() {
+  final hour = DateTime.now().hour;
+  late final String greeting;
+  late final IconData icon;
+
+  if (hour >= 1 && hour <= 11) {
+    greeting = 'Good Morning !!';
+    icon = Icons.local_cafe;
+  } else if (hour >= 12 && hour <= 17) {
+    greeting = 'Good Afternoon !!';
+    icon = Icons.local_drink;
+  } else {
+    greeting = 'Good Evening !!';
+    icon = Icons.nightlight_round;
+  }
+
+  return Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Icon(icon),
+      const SizedBox(width: 8),
+      Text(greeting),
+    ],
+  );
+}
 void main() {
   runApp(const MyApp());
 }
@@ -18,7 +44,8 @@ class MyApp extends StatelessWidget {
 
 
         appBar: AppBar(
-          title: const Text('Tuck-it'),
+          backgroundColor: const Color(0xFFFFE7BD),
+          title: greetingForCurrentTime(),
           leading: const Icon(Icons.menu),
         ),
 
