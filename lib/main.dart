@@ -75,21 +75,30 @@ class MyApp extends StatelessWidget {
                 ),
               ),
               
-              ExpansionTile(
+              ListTile(
+                selected: true,
+                leading: const Icon(Icons.note_outlined),
+                title: const Text('Notes'),
+                onTap: () {
+                  Navigator.pop(context);
+                  // TODO: Navigate to the Notes page.
+                },
+              ),
+              ListTile(
                 leading: const Icon(Icons.checklist),
-                title: const Text('Tasks',style: TextStyle(fontSize: 16),),
-                children: [
-                  ListTile(
-                    leading: const Icon(Icons.today),
-                    title: const Text('Today'),
-                    onTap: () => Navigator.pop(context), // Closes the drawer
-                  ),
-                  ListTile(
-                    leading: const Icon(Icons.event),
-                    title: const Text('Upcoming'),
-                    onTap: () => Navigator.pop(context),
-                  ),
-                ],
+                title: const Text('Tasks'),
+                onTap: () {
+                  Navigator.pop(context);
+                  // TODO: Navigate to the Tasks page.
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.event_note),
+                title: const Text('Plans'),
+                onTap: () {
+                  Navigator.pop(context);
+                  // TODO: Navigate to the Plans page.
+                },
               ),
             ],
           ),
@@ -117,7 +126,7 @@ class MyApp extends StatelessWidget {
           ),
           backgroundColor: const Color(0xFF432B1D),
           foregroundColor: const Color(0xFFFFE7BD), // 0xFFFFE7BD
-          label: const Text('Add Task',style: TextStyle(fontSize: 17),),
+          label: const Text('Add Notes',style: TextStyle(fontSize: 17),),
           icon: const Icon(Icons.add,size: 20,),
           ),
 
