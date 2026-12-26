@@ -52,12 +52,53 @@ class MyApp extends StatelessWidget {
 
       home: Scaffold(
 
+        drawer: Drawer(
+          child: ListView(
+            padding: EdgeInsets.zero,
+            children: [
+              Container(
+                  height: 85,
+                  padding: const EdgeInsets.all(16),
+                  alignment: Alignment.bottomLeft,
+                  decoration: const BoxDecoration(
+                  color: Color(0xFF432B1D),
+                  ),
+                child: Align(
+                  alignment: Alignment.bottomLeft,
+                  child: Text(
+                    'Tuck-it',
+                    style: TextStyle(
+                      color: Color(0xFFFFE7BD),
+                      fontSize: 20,
+                    ),
+                  ),
+                ),
+              ),
+              
+              ExpansionTile(
+                leading: const Icon(Icons.checklist),
+                title: const Text('Tasks',style: TextStyle(fontSize: 16),),
+                children: [
+                  ListTile(
+                    leading: const Icon(Icons.today),
+                    title: const Text('Today'),
+                    onTap: () => Navigator.pop(context), // Closes the drawer
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.event),
+                    title: const Text('Upcoming'),
+                    onTap: () => Navigator.pop(context),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
 
         appBar: AppBar(
           backgroundColor: const Color(0xFFFFE7BD),
           titleSpacing: 0,
           title: greetingForCurrentTime(),
-          leading: const Icon(Icons.menu),
         ),
 
         body: Container(
