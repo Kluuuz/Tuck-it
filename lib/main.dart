@@ -36,12 +36,80 @@ Widget greetingForCurrentTime() {
     ],
   );
 }
+
+class NoteComposerSheet extends StatelessWidget {
+  const NoteComposerSheet({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Padding(
+        color: const Color(0xFFFFE7BD),
+        padding: EdgeInsets.fromLTRB(
+          24,
+          24,
+          24,
+          MediaQuery.of(context).viewInsets.bottom + 24,
+        ),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Text(
+                'New Note',
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(height: 20),
+              const TextField(
+                decoration: InputDecoration(
+                  labelText: 'Title',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 16),
+              const TextField(
+                minLines: 5,
+                maxLines: 8,
+                textAlignVertical: TextAlignVertical.top,
+                decoration: InputDecoration(
+                  labelText: 'Body',
+                  alignLabelWithHint: true,
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  TextButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: const Text('Cancel'),
+                  ),
+                  const SizedBox(width: 8),
+                  FilledButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: const Text('Save'),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
 void main() {
   runApp(const MyApp());
+
+  
 }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
+
+  
 
   @override
   Widget build(BuildContext context) {
@@ -114,26 +182,39 @@ class MyApp extends StatelessWidget {
           color: const Color(0xFFFFE7BD),
         ),
 
-        floatingActionButton: SizedBox(
-          width: 150,
-          height: 50,
-          child: FloatingActionButton.extended(
-          onPressed: () {
-            print('Add Task button pressed');
-          },
-          shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(40),
-          ),
-          backgroundColor: const Color(0xFF432B1D),
-          foregroundColor: const Color(0xFFFFE7BD), // 0xFFFFE7BD
-          label: const Text('Add Notes',style: TextStyle(fontSize: 17),),
-          icon: const Icon(Icons.add,size: 20,),
-          ),
-
+        floatingActionButton: Builder(
+          builder: (context) {
+            return SizedBox(
+              width: 150,
+              height: 50,
+              child: FloatingActionButton.extended(
+              
+              onPressed: () {
+                showModalBottomSheet<void>(
+                  context: context,
+                  isScrollControlled: true,
+                  // NoteComposerSheet class widget was called from above
+                  builder: (_) => const NoteComposerSheet(), 
+                );
+              },
+            
+              shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(40),
+              ),
+              backgroundColor: const Color(0xFF432B1D),
+              foregroundColor: const Color(0xFFFFE7BD), // 0xFFFFE7BD
+              label: const Text('Add Notes',style: TextStyle(fontSize: 17),),
+              icon: const Icon(Icons.add,size: 20,),
+              ),
+            
+            );
+          }
         ),
 
 
       ),
     );
   }
+
+  
 }
