@@ -60,8 +60,8 @@ class MyApp extends StatelessWidget {
           leading: const Icon(Icons.menu),
         ),
 
-        body: const Center(
-          child: Text('Hello, World!'),
+        body: Container(
+          color: const Color(0xFFFFE7BD),
         ),
 
         floatingActionButton: SizedBox(
