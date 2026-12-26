@@ -44,7 +44,6 @@ class NoteComposerSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Padding(
-        color: const Color(0xFFFFE7BD),
         padding: EdgeInsets.fromLTRB(
           24,
           24,
@@ -64,7 +63,9 @@ class NoteComposerSheet extends StatelessWidget {
               const TextField(
                 decoration: InputDecoration(
                   labelText: 'Title',
-                  border: OutlineInputBorder(),
+                  enabledBorder: OutlineInputBorder(
+                    borderSide: BorderSide(color: Color(0xFF432B1D)),
+                  ),
                 ),
               ),
               const SizedBox(height: 16),
@@ -75,7 +76,9 @@ class NoteComposerSheet extends StatelessWidget {
                 decoration: InputDecoration(
                   labelText: 'Body',
                   alignLabelWithHint: true,
-                  border: OutlineInputBorder(),
+                  enabledBorder: OutlineInputBorder(
+                    borderSide: BorderSide(color: Color(0xFF432B1D)),
+                  ),
                 ),
               ),
               const SizedBox(height: 20),
@@ -100,6 +103,7 @@ class NoteComposerSheet extends StatelessWidget {
     );
   }
 }
+
 void main() {
   runApp(const MyApp());
 
@@ -120,56 +124,60 @@ class MyApp extends StatelessWidget {
 
       home: Scaffold(
 
-        drawer: Drawer(
-          child: ListView(
-            padding: EdgeInsets.zero,
-            children: [
-              Container(
-                  height: 85,
-                  padding: const EdgeInsets.all(16),
-                  alignment: Alignment.bottomLeft,
-                  decoration: const BoxDecoration(
-                  color: Color(0xFF432B1D),
-                  ),
-                child: Align(
-                  alignment: Alignment.bottomLeft,
-                  child: Text(
-                    'Tuck-it',
-                    style: TextStyle(
-                      color: Color(0xFFFFE7BD),
-                      fontSize: 20,
+        drawer: Builder(
+          builder: (context) {
+            return Drawer(
+              child: ListView(
+                padding: EdgeInsets.zero,
+                children: [
+                  Container(
+                      height: 85,
+                      padding: const EdgeInsets.all(16),
+                      alignment: Alignment.bottomLeft,
+                      decoration: const BoxDecoration(
+                      color: Color(0xFF432B1D),
+                      ),
+                    child: Align(
+                      alignment: Alignment.bottomLeft,
+                      child: Text(
+                        'Tuck-it',
+                        style: TextStyle(
+                          color: Color(0xFFFFE7BD),
+                          fontSize: 20,
+                        ),
+                      ),
                     ),
                   ),
-                ),
+                  
+                  ListTile(
+                    selected: true,
+                    leading: const Icon(Icons.note_outlined),
+                    title: const Text('Notes'),
+                    onTap: () {
+                      Navigator.pop(context);
+                      // TODO: Navigate to the Notes page.
+                    },
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.checklist),
+                    title: const Text('Tasks'),
+                    onTap: () {
+                      Navigator.pop(context);
+                      // TODO: Navigate to the Tasks page.
+                    },
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.event_note),
+                    title: const Text('Plans'),
+                    onTap: () {
+                      Navigator.pop(context);
+                      // TODO: Navigate to the Plans page.
+                    },
+                  ),
+                ],
               ),
-              
-              ListTile(
-                selected: true,
-                leading: const Icon(Icons.note_outlined),
-                title: const Text('Notes'),
-                onTap: () {
-                  Navigator.pop(context);
-                  // TODO: Navigate to the Notes page.
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.checklist),
-                title: const Text('Tasks'),
-                onTap: () {
-                  Navigator.pop(context);
-                  // TODO: Navigate to the Tasks page.
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.event_note),
-                title: const Text('Plans'),
-                onTap: () {
-                  Navigator.pop(context);
-                  // TODO: Navigate to the Plans page.
-                },
-              ),
-            ],
-          ),
+            );
+          }
         ),
 
         appBar: AppBar(
@@ -192,6 +200,7 @@ class MyApp extends StatelessWidget {
               onPressed: () {
                 showModalBottomSheet<void>(
                   context: context,
+                  backgroundColor: const Color(0xFFFFE7BD),
                   isScrollControlled: true,
                   // NoteComposerSheet class widget was called from above
                   builder: (_) => const NoteComposerSheet(), 
